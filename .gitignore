@@ -1,0 +1,6 @@
+# Maps and the installer go in Releases, not in the repository
+*.vpk
+*.zip
+*.exe
+Thumbs.db
+desktop.ini
