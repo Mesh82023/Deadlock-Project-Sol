@@ -46,4 +46,4 @@ You can check yours with `Get-FileHash "Project Sol Installer.exe"`.
 
 ## License
 
-[MIT](LICENSE). This covers the installer's code in this folder, not the maps or anything that belongs to Valve.
+[MIT](LICENSE). Two small functions in `project_sol.ps1` come from [Daylock](https://github.com/NotMurPh/daylock), which is also MIT ([its license](../DAYLOCK_LICENSE.txt)). This covers the installer's code in this folder, not the maps or anything that belongs to Valve.
