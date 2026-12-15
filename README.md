@@ -21,6 +21,28 @@ I wanted to see what Deadlock looks like when the sun is up, so I relit the whol
 
 It comes with an installer that finds your game and sets everything up. If you don't like it, hit uninstall and you're back to the normal game. Your other mods stay where they are.
 
+## Features
+
+**The look**
+- Midtown and the Hideout in snowy daylight, under a new overcast winter sky
+- Path-traced light from the sky and the lamps, with up to 8,192 light paths per point and up to 8 bounces
+- Reflections redone to match, so windows and shiny surfaces don't still show the night
+- Lamps stay on indoors, so rooms feel lit and not just grey
+- Neon and bright signs toned down so they sit right in daylight
+
+**The gameplay side**
+- Balanced light between inside and outside
+- Heroes are lit by the same daylight as the street or room they're standing in
+- The thick green and orange street fog is gone, with a light, even haze in its place
+- The light is worked out ahead of time, so your PC isn't path tracing anything while you play
+
+**The boring but useful stuff**
+- One-click installer that finds Deadlock by itself
+- Checks every map file after copying it
+- Warns you if Valve has updated a map
+- Keeps your other mods
+- One-click uninstall, back to the normal game
+
 ## Can I play real matches with it?
 
 That was the goal. A map can look great in screenshots and still be miserable to play on, and I didn't want to make one of those.
@@ -50,6 +72,45 @@ The download is 1.2 GB. You need about 6 GB of free space while installing, and 
   <img src="images/installer.png" alt="The Project Sol installer after a finished install" width="520">
 </p>
 
+<details>
+<summary><b>The installer won't open? Install it by hand</b></summary>
+
+<br>
+
+Some Windows 11 PCs have Smart App Control turned on, which can block small apps like this one with no "Run anyway" button. You don't need to turn it off. You can do the same thing yourself in a few minutes.
+
+1. Extract the zip and close Deadlock.
+2. In Steam, right-click **Deadlock**, then **Manage**, then **Browse local files**. Open `game`, then `citadel`.
+3. Copy the `addons` folder from the mod's `files` folder into `citadel`. If you already have an `addons` folder, let Windows merge them.
+4. Copy `dl_midtown.vpk` from the mod's `files` folder into `citadel\addons\maps`. That folder should now have both `dl_midtown.vpk` and `dl_hideout.vpk` in it.
+5. Back in `citadel`, find `gameinfo.gi`. Make a copy of it somewhere safe first. You'll want it if you uninstall.
+6. Open `gameinfo.gi` with Notepad and search for `SearchPaths`. Replace that word and everything in the `{ }` right under it with this:
+
+```
+		SearchPaths
+		{
+			Game_UILanguage     citadel_*LANGUAGE*
+			Game_LowViolence    citadel_lv
+			Game                citadel/addons
+			Mod                 citadel
+			Write               citadel
+			Game                citadel
+			Mod                 core
+			Write               core
+			Game                core
+		}
+```
+
+7. Save it and start Deadlock.
+
+If `citadel/addons` is already in there from another mod, skip steps 5 and 6.
+
+**To remove it:** delete the two `.vpk` files from `citadel\addons\maps` and put your copy of `gameinfo.gi` back. If you use other mods, leave `gameinfo.gi` alone.
+
+**Stopped working after a Deadlock update?** The update probably reset `gameinfo.gi`. Do steps 5 and 6 again.
+
+</details>
+
 ## Uninstall
 
 Open **Project Sol Installer.exe** again and press **Uninstall**. It removes the maps and restores the original game setup.
@@ -57,7 +118,7 @@ Open **Project Sol Installer.exe** again and press **Uninstall**. It removes the
 ## Questions
 
 **Windows says it protected my PC.**
-Yeah, it does that with small apps that aren't signed. Click **More info**, then **Run anyway**.
+Yeah, it does that with small apps that aren't signed. Click **More info**, then **Run anyway**. If there's no Run anyway button, [install it by hand](#install).
 
 **The installer says a stock map changed.**
 Valve probably updated that map after I made this version. Check back here for a newer one.
