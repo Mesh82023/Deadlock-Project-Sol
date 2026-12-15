@@ -138,7 +138,9 @@ In `Deadlock\game\citadel`:
 It also makes a small `ProjectSolInstaller` folder in `%LOCALAPPDATA%` for its icon and window settings. Valve's own map files don't get changed.
 
 **Is it open source?**
-The installer is. Its code is in the [installer](installer) folder, and you can build it yourself and get the exact same file that's in the download. The code that makes the maps isn't up yet.
+The installer is open source. Its code is in the [installer folder](installer), and you can build it yourself and get the exact same file that's in the download.
+
+The lighting code is not open source, and there are no plans to release it right now. It's still unfinished, and I'm not comfortable sharing it in this state. If that changes, it would be after the full version of the mod is released, once the winter update is over and the map goes back to normal.
 
 ## How the lighting works
 
