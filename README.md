@@ -19,7 +19,11 @@
 
 ## What is this?
 
-I wanted to see what Deadlock looks like when the sun is up, so I relit the whole thing. Midtown and the Hideout are both in daylight now, snow and all, and the lighting is path traced.
+Project Sol is a comprehensive lighting overhaul of Midtown from Deadlock. It's the same map with the same geometry. Only the lighting has been reworked. The Hideout got the same treatment.
+
+This is not a cinematic mod made for making videos with. It's intended for play.
+
+Performance is generally the same as the normal game. It may be slightly worse on GPUs that are short on VRAM.
 
 It comes with an installer that finds your game and sets everything up. If you don't like it, hit uninstall and you're back to the normal game. Your other mods stay where they are.
 
