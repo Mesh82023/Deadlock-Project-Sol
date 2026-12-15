@@ -5,8 +5,7 @@
 <h1 align="center">Project Sol</h1>
 
 <p align="center">
-  <b>Deadlock in daylight.</b><br>
-  A free, fan-made mod that brings daytime to Midtown and the Hideout, with path-traced lighting.
+  A free mod that brings daytime to Midtown and the Hideout with path-traced lighting.
 </p>
 
 <p align="center">
@@ -19,43 +18,39 @@
 
 ## What is this?
 
-Project Sol is a comprehensive lighting overhaul of Midtown from Deadlock. It's the same map with the same geometry. Only the lighting has been reworked. The Hideout got the same treatment.
+Project Sol is a comprehensive lighting overhaul of Midtown from Deadlock. It's the same map and the same geometry, only the lighting has been reworked. The Hideout is included too.
 
 This is not a cinematic mod made for making videos with. It's intended for play.
 
-Performance is generally the same as the normal game. It may be slightly worse on GPUs that are short on VRAM.
+Performance is generally the same as the normal game. It may be slightly worse if your GPU is low on VRAM.
 
-It comes with an installer that finds your game and sets everything up. If you don't like it, hit uninstall and you're back to the normal game. Your other mods stay where they are.
+There's an installer that sets it up for you, and you can uninstall it whenever you want.
 
 ## Features
 
-- **Custom skybox.** A new overcast winter sky over the whole city.
-- **The entire map redone with path tracing.** Midtown and the Hideout are both fully relit, with up to 8,192 light paths per point and up to 8 bounces. [See the math](PATH_TRACING.md).
-- **Reflections redone.** Windows and shiny surfaces reflect the daytime city now.
-- **Indoor lamps redone.** They're path traced too, so rooms still feel warm and lit.
-- **Signs and neon toned down** so they look right in daylight.
+- Custom skybox with an overcast winter sky
+- The entire map redone with path tracing, up to 8,192 paths per point and 8 bounces ([here's the math](lighting-math.md))
+- Reflections redone to match the daytime
+- Indoor lamps redone, also path traced
+- Neon and bright signs toned down
 
 ## Competitive viability
 
 The goal for this project was a map that both looked good and was viable for competitive play.
 
-A lot of that came down to balancing the light, so there's no harsh transition between the exterior and the interior. You aren't walking out of a dark room into blinding daylight, or losing somebody in a doorway because it's much darker than the street.
+I balanced the light so there isn't a harsh transition between the exterior and the interior. You aren't walking out of a dark room into blinding daylight, or losing somebody in a doorway because it's much darker than the street. If something looks cool but makes people harder to see, visibility wins.
 
-If something looks cool but makes people harder to see, visibility wins.
+Heroes are lit by the same light as the street or room they're in. The thick green and orange fog in the streets is gone too, there's just a light haze now.
 
-- Heroes are lit by the same light as the street or room they're standing in
-- The thick green and orange street fog is gone, with a light, even haze in its place
-- All the lighting is worked out ahead of time, so your PC isn't path tracing anything while you play
-
-If you find a spot where someone is hard to see, please [open an issue](../../issues) with a screenshot and where you were standing. I want to fix those.
+If you find a spot where it's hard to see someone, [open an issue](../../issues) with a screenshot and where you were standing and I'll look at it.
 
 ## Mod details
 
-- One-click installer that finds Deadlock by itself
-- Checks every map file after copying it
-- Warns you if Valve has updated a map
-- Keeps your other mods
-- One-click uninstall, back to the normal game
+- The installer finds Deadlock on its own
+- Map files get checked after they're copied
+- It warns you if Valve has updated a map
+- Works alongside your other mods
+- Uninstalling puts the normal game back
 
 ## Screenshots
 
@@ -83,13 +78,13 @@ The download is 1.2 GB. You need about 6 GB of free space while installing, and 
 
 <br>
 
-Some Windows 11 PCs have Smart App Control turned on, which can block small apps like this one with no "Run anyway" button. You don't need to turn it off. You can do the same thing yourself in a few minutes.
+Some Windows 11 PCs have Smart App Control turned on, and it can block the installer without giving you a "Run anyway" button. You don't have to turn it off, you can just copy the files yourself:
 
 1. Extract the zip and close Deadlock.
 2. In Steam, right-click **Deadlock**, then **Manage**, then **Browse local files**. Open `game`, then `citadel`.
 3. Copy the `addons` folder from the mod's `files` folder into `citadel`. If you already have an `addons` folder, let Windows merge them.
 4. Copy `dl_midtown.vpk` from the mod's `files` folder into `citadel\addons\maps`. That folder should now have both `dl_midtown.vpk` and `dl_hideout.vpk` in it.
-5. Back in `citadel`, find `gameinfo.gi`. Make a copy of it somewhere safe first. You'll want it if you uninstall.
+5. Back in `citadel`, find `gameinfo.gi`. Make a copy of it somewhere first, you'll need it if you uninstall.
 6. Open `gameinfo.gi` with Notepad and search for `SearchPaths`. Replace that word and everything in the `{ }` right under it with this:
 
 ```
@@ -111,9 +106,9 @@ Some Windows 11 PCs have Smart App Control turned on, which can block small apps
 
 If `citadel/addons` is already in there from another mod, skip steps 5 and 6.
 
-**To remove it:** delete the two `.vpk` files from `citadel\addons\maps` and put your copy of `gameinfo.gi` back. If you use other mods, leave `gameinfo.gi` alone.
+To remove it, delete the two `.vpk` files from `citadel\addons\maps` and put your copy of `gameinfo.gi` back. If you use other mods, leave `gameinfo.gi` alone.
 
-**Stopped working after a Deadlock update?** The update probably reset `gameinfo.gi`. Do steps 5 and 6 again.
+If it stops working after a Deadlock update, the update probably reset `gameinfo.gi`. Do steps 5 and 6 again.
 
 </details>
 
@@ -124,30 +119,28 @@ Open **Project Sol Installer.exe** again and press **Uninstall**. It removes the
 ## Questions
 
 **Windows says it protected my PC.**
-Yeah, it does that with small apps that aren't signed. Click **More info**, then **Run anyway**. If there's no Run anyway button, [install it by hand](#install).
+It does that with apps that aren't signed. Click **More info**, then **Run anyway**. If there's no Run anyway button, [install it by hand](#install).
 
 **The installer says a stock map changed.**
-Valve probably updated that map after I made this version. Check back here for a newer one.
+Valve probably updated the map after this version came out. Check back here for a new one.
 
 **What does the installer change?**
-Everything is inside `Deadlock\game\citadel`:
+It only touches files in `Deadlock\game\citadel`:
 
 - It adds `dl_midtown.vpk` and `dl_hideout.vpk` to `addons\maps`.
 - It edits `gameinfo.gi` so the game loads the addons folder, and saves a backup first.
 - It adds `project_sol_install.json`, a small record that uninstalling uses.
 
-Valve's own map files are not changed.
+Valve's own map files don't get changed.
 
 ## How the lighting works
 
-I put about 160 million points on the walls, floors and streets of Midtown, and followed around 593 billion light paths to work out how bright each one should be. It runs on NVIDIA OptiX, and the result is saved into the map, so your PC isn't tracing any rays while you play.
-
-If you want the equations, how the lamps were picked, and how it was made fast enough to run in about an hour, it's all here: **[The math behind the lighting](PATH_TRACING.md)**
+I wrote up the math behind the path tracer, how the lamps were picked, and how it was optimized. It's on [its own page](lighting-math.md) since it's pretty long.
 
 ## Support the mod
 
-Project Sol is free and it's staying free. If you're enjoying the daylight and want to help me keep working on it, you can [buy me a coffee on Ko-fi](https://ko-fi.com/projectsol). No pressure at all.
+The mod is free and it's staying free. If you want to support it, I have a [Ko-fi](https://ko-fi.com/projectsol).
 
 ## Credits
 
-This is a free fan project. Valve didn't make it and doesn't endorse or support it. Deadlock and its maps, art and characters all belong to them.
+This is a fan project and isn't made or endorsed by Valve. Deadlock and its maps, art and characters belong to them.
