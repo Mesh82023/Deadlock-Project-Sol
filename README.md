@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/banner.jpg" alt="Project Sol: Deadlock in daylight" width="100%">
+  <a href="https://youtu.be/X2tvvTuPnpE"><img src="images/trailer.jpg" alt="Watch the Project Sol launch trailer on YouTube" width="100%"></a>
 </p>
 
 <h1 align="center">Project Sol</h1>
@@ -12,10 +12,10 @@
 <p align="center">
   <a href="../../releases/latest"><b>Download the latest version</b></a>
   &nbsp;·&nbsp;
+  <a href="https://youtu.be/X2tvvTuPnpE"><b>Watch the trailer</b></a>
+  &nbsp;·&nbsp;
   <a href="https://ko-fi.com/projectsol"><b>Support me on Ko-fi</b></a>
 </p>
-
-<!-- Add the trailer link here once the video is public -->
 
 ## What is this?
 
@@ -30,7 +30,7 @@ It comes with an installer that finds your game and sets everything up. If you d
 ## Features
 
 - **Custom skybox.** A new overcast winter sky over the whole city.
-- **The entire map redone with path tracing.** Midtown and the Hideout are both fully relit, with up to 8,192 light paths per point and up to 8 bounces.
+- **The entire map redone with path tracing.** Midtown and the Hideout are both fully relit, with up to 8,192 light paths per point and up to 8 bounces. [See the math](PATH_TRACING.md).
 - **Reflections redone.** Windows and shiny surfaces reflect the daytime city now.
 - **Indoor lamps redone.** They're path traced too, so rooms still feel warm and lit.
 - **Signs and neon toned down** so they look right in daylight.
@@ -137,6 +137,12 @@ Everything is inside `Deadlock\game\citadel`:
 - It adds `project_sol_install.json`, a small record that uninstalling uses.
 
 Valve's own map files are not changed.
+
+## How the lighting works
+
+I put about 160 million points on the walls, floors and streets of Midtown, and followed around 593 billion light paths to work out how bright each one should be. It runs on NVIDIA OptiX, and the result is saved into the map, so your PC isn't tracing any rays while you play.
+
+If you want the equations, how the lamps were picked, and how it was made fast enough to run in about an hour, it's all here: **[The math behind the lighting](PATH_TRACING.md)**
 
 ## Support the mod
 
