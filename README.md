@@ -26,6 +26,10 @@ Performance is generally the same as the normal game. It may be slightly worse i
 
 There's an installer that sets it up for you, and you can uninstall it whenever you want.
 
+## Future versions
+
+This version of Project Sol is made specifically for the winter holiday update, so it's a limited time thing. A future release will have a more conventional version of Midtown and the Hideout with a sunny, open sky, alongside an overcast version.
+
 ## Features
 
 - Custom skybox with an overcast winter sky
