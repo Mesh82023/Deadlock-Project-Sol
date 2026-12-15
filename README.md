@@ -71,7 +71,7 @@ If you find a spot where it's hard to see someone, [open an issue](../../issues)
 3. Close Deadlock.
 4. Open **Project Sol Installer.exe** and press **Install Project Sol**.
 
-The download is 1.2 GB. You need about 6 GB of free space while installing, and the installed maps use about 2 GB.
+The download is 1.1 GB. You need about 6 GB of free space while installing, and the installed maps use about 2 GB.
 
 <p align="center">
   <img src="images/installer.png" alt="The Project Sol installer, ready to install" width="520">
@@ -129,13 +129,16 @@ It does that with apps that aren't signed. Click **More info**, then **Run anywa
 Valve probably updated the map after this version came out. Check back here for a new one.
 
 **What does the installer change?**
-It only touches files in `Deadlock\game\citadel`:
+In `Deadlock\game\citadel`:
 
 - It adds `dl_midtown.vpk` and `dl_hideout.vpk` to `addons\maps`.
 - It edits `gameinfo.gi` so the game loads the addons folder, and saves a backup first.
 - It adds `project_sol_install.json`, a small record that uninstalling uses.
 
-Valve's own map files don't get changed.
+It also makes a small `ProjectSolInstaller` folder in `%LOCALAPPDATA%` for its icon and window settings. Valve's own map files don't get changed.
+
+**Is it open source?**
+The installer is. Its code is in the [installer](installer) folder, and you can build it yourself and get the exact same file that's in the download. The code that makes the maps isn't up yet.
 
 ## How the lighting works
 
