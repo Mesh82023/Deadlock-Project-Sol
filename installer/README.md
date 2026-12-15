@@ -33,13 +33,13 @@ It also makes a `ProjectSolInstaller` folder in `%LOCALAPPDATA%` for its icon an
 You need [Go](https://go.dev/dl/). In this folder, run this in PowerShell:
 
 ```powershell
-$env:CGO_ENABLED = "0"; go build -trimpath -ldflags "-s -w -H windowsgui" -o "Project Sol Installer.exe" .
+$env:CGO_ENABLED = "0"; go build -trimpath -ldflags "-H windowsgui" -o "Project Sol Installer.exe" .
 ```
 
 With Go 1.27.4 on 64-bit Windows you should get the exact same file as the one in the 1.0 download. Its SHA-256 is:
 
 ```
-24A79DD88543BA3B9ED59722A6BB49BCED00CA347AFE1E8D5CF8AC30C6C325B9
+DC3B09C000BBD8C867740980E6FEA05DEB7D89D1BB1748C98B75F9037B010DD0
 ```
 
 You can check yours with `Get-FileHash "Project Sol Installer.exe"`.
