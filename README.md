@@ -25,33 +25,33 @@ It comes with an installer that finds your game and sets everything up. If you d
 
 ## Features
 
-**The look**
-- Midtown and the Hideout in snowy daylight, under a new overcast winter sky
-- Path-traced light from the sky and the lamps, with up to 8,192 light paths per point and up to 8 bounces
-- Reflections redone to match, so windows and shiny surfaces don't still show the night
-- Lamps stay on indoors, so rooms feel lit and not just grey
-- Neon and bright signs toned down so they sit right in daylight
+- **Custom skybox.** A new overcast winter sky over the whole city.
+- **The entire map redone with path tracing.** Midtown and the Hideout are both fully relit, with up to 8,192 light paths per point and up to 8 bounces.
+- **Reflections redone.** Windows and shiny surfaces reflect the daytime city now.
+- **Indoor lamps redone.** They're path traced too, so rooms still feel warm and lit.
+- **Signs and neon toned down** so they look right in daylight.
 
-**The gameplay side**
-- Balanced light between inside and outside
-- Heroes are lit by the same daylight as the street or room they're standing in
+## Competitive viability
+
+The goal for this project was a map that both looked good and was viable for competitive play.
+
+A lot of that came down to balancing the light, so there's no harsh transition between the exterior and the interior. You aren't walking out of a dark room into blinding daylight, or losing somebody in a doorway because it's much darker than the street.
+
+If something looks cool but makes people harder to see, visibility wins.
+
+- Heroes are lit by the same light as the street or room they're standing in
 - The thick green and orange street fog is gone, with a light, even haze in its place
-- The light is worked out ahead of time, so your PC isn't path tracing anything while you play
+- All the lighting is worked out ahead of time, so your PC isn't path tracing anything while you play
 
-**The boring but useful stuff**
+If you find a spot where someone is hard to see, please [open an issue](../../issues) with a screenshot and where you were standing. I want to fix those.
+
+## Mod details
+
 - One-click installer that finds Deadlock by itself
 - Checks every map file after copying it
 - Warns you if Valve has updated a map
 - Keeps your other mods
 - One-click uninstall, back to the normal game
-
-## Can I play real matches with it?
-
-That was the goal. A map can look great in screenshots and still be miserable to play on, and I didn't want to make one of those.
-
-So character visibility comes first and foremost. I kept the light level balanced between interiors and exteriors, so you aren't walking out of a dark room into blinding daylight, or losing somebody in a doorway because inside is so much darker than the street. If something looks cool but makes people harder to see, visibility wins.
-
-If you find a spot where someone is hard to see, please [open an issue](../../issues) with a screenshot and where you were standing. I want to fix those.
 
 ## Screenshots
 
@@ -71,7 +71,7 @@ If you find a spot where someone is hard to see, please [open an issue](../../is
 The download is 1.2 GB. You need about 6 GB of free space while installing, and the installed maps use about 2 GB.
 
 <p align="center">
-  <img src="images/installer.png" alt="The Project Sol installer after a finished install" width="520">
+  <img src="images/installer.png" alt="The Project Sol installer, ready to install" width="520">
 </p>
 
 <details>
