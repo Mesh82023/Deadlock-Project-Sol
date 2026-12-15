@@ -152,4 +152,6 @@ The mod is free and it's staying free. If you want to support it, I have a [Ko-f
 
 Project Sol started from [Daylock](https://github.com/NotMurPh/daylock) by NotMurPh (MIT license). The code that reads and builds the maps is based on it. The path tracer, lamps, light fitting and installer are new.
 
+I used AI to help write the installer and to diagnose issues between my light bake and Deadlock's engine. The render itself was done on my own computer with my own hardware, and I art directed it by hand.
+
 This is a fan project and isn't made or endorsed by Valve. Deadlock and its maps, art and characters belong to them.
