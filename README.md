@@ -11,6 +11,8 @@
 
 <p align="center">
   <a href="../../releases/latest"><b>Download the latest version</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://ko-fi.com/projectsol"><b>Support me on Ko-fi</b></a>
 </p>
 
 <!-- Add the trailer link here once the video is public -->
@@ -131,6 +133,10 @@ Everything is inside `Deadlock\game\citadel`:
 - It adds `project_sol_install.json`, a small record that uninstalling uses.
 
 Valve's own map files are not changed.
+
+## Support the mod
+
+Project Sol is free and it's staying free. If you're enjoying the daylight and want to help me keep working on it, you can [buy me a coffee on Ko-fi](https://ko-fi.com/projectsol). No pressure at all.
 
 ## Credits
 
