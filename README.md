@@ -13,6 +13,8 @@
   &nbsp;·&nbsp;
   <a href="https://youtu.be/X2tvvTuPnpE"><b>Watch the trailer</b></a>
   &nbsp;·&nbsp;
+  <a href="CHANGELOG.md"><b>Changelog</b></a>
+  &nbsp;·&nbsp;
   <a href="https://ko-fi.com/projectsol"><b>Support me on Ko-fi</b></a>
 </p>
 
@@ -24,11 +26,15 @@ This is not a cinematic mod made for making videos with. It's intended for play.
 
 Performance is generally the same as the normal game. It may be slightly worse if your GPU is low on VRAM.
 
-There's an installer that sets it up for you, and you can uninstall it whenever you want.
+It installs with a script you can read before you run it, and you can uninstall it whenever you want.
 
 ## Future versions
 
 This version of Project Sol is made specifically for the winter holiday update, so it's a limited time thing. A future release will have a more conventional version of Midtown and the Hideout with a sunny, open sky, alongside an overcast version.
+
+## Deadlock Mod Manager
+
+I've contacted the team behind Deadlock Mod Manager, and we're working towards getting Project Sol released on there.
 
 ## Features
 
@@ -53,7 +59,8 @@ If you find a spot where it's hard to see someone, [open an issue](../../issues)
 - The installer finds Deadlock on its own
 - Map files get checked after they're copied
 - It warns you if Valve has updated a map
-- Works alongside your other mods
+- It shows you what it's going to change and asks first
+- Works alongside your other mods, and if one of them has its own Midtown or Hideout, that file is kept safe and put back when you uninstall
 - Uninstalling puts the normal game back
 
 ## Screenshots
@@ -67,26 +74,46 @@ If you find a spot where it's hard to see someone, [open an issue](../../issues)
 ## Install
 
 1. Download **Project.Sol.zip** from the [latest release](../../releases/latest).
-2. Right-click it and choose **Extract All**. Don't run the installer from inside the zip.
+2. Right-click it and choose **Extract All**. Don't run it from inside the zip.
 3. Close Deadlock.
-4. Open **Project Sol Installer.exe** and press **Install Project Sol**.
+4. Double-click **Install.bat**. It shows you what it's going to do, then you type `y` and press Enter.
 
 The download is 1.1 GB. You need about 6 GB of free space while installing, and the installed maps use about 2 GB.
 
-<p align="center">
-  <img src="images/installer.png" alt="The Project Sol installer, ready to install" width="520">
-</p>
+This is what you'll see:
+
+```
+Project Sol 1.01-Hotfix
+Found Deadlock: C:\Program Files (x86)\Steam\steamapps\common\Deadlock
+Checking what is already in the addons folder...
+
+This will:
+  - copy the Midtown map to addons\maps\dl_midtown.vpk (1.4 GB)
+  - copy the Hideout map to addons\maps\dl_hideout.vpk (0.5 GB)
+  - edit gameinfo.gi so the game loads the addons folder, and save a copy of it first
+  - write project_sol_install.json, so uninstalling knows what to undo
+
+Go ahead? [y/n]: y
+Copying Midtown. This can take a minute...
+Copying Hideout. This can take a minute...
+Installed Midtown
+Installed Hideout
+Edited gameinfo.gi (the old one is saved as gameinfo.gi.project_sol_backup)
+
+Project Sol is installed. Start Deadlock and have fun!
+If a Deadlock update turns the map back to normal, run Install.bat again.
+```
 
 <details>
-<summary><b>The installer won't open? Install it by hand</b></summary>
+<summary><b>The script won't run, or you'd rather not use it? Install it by hand</b></summary>
 
 <br>
 
-Some Windows 11 PCs have Smart App Control turned on, and it can block the installer without giving you a "Run anyway" button. You don't have to turn it off, you can just copy the files yourself:
+Some Windows 11 PCs have Smart App Control turned on, and it can block downloaded scripts without giving you a "Run anyway" button. You don't have to turn it off, you can just copy the files yourself. The script does the same thing:
 
 1. Extract the zip and close Deadlock.
 2. In Steam, right-click **Deadlock**, then **Manage**, then **Browse local files**. Open `game`, then `citadel`.
-3. Copy the `addons` folder from the mod's `files` folder into `citadel`. If you already have an `addons` folder, let Windows merge them.
+3. Copy the `addons` folder from the mod's `files` folder into `citadel`. If you already have an `addons` folder, let Windows merge them. If Windows says there's already a `dl_midtown.vpk` or `dl_hideout.vpk` from another mod, move that one somewhere safe first.
 4. Copy `dl_midtown.vpk` from the mod's `files` folder into `citadel\addons\maps`. That folder should now have both `dl_midtown.vpk` and `dl_hideout.vpk` in it.
 5. Back in `citadel`, find `gameinfo.gi`. Make a copy of it somewhere first, you'll need it if you uninstall.
 6. Open `gameinfo.gi` with Notepad and search for `SearchPaths`. Replace that word and everything in the `{ }` right under it with this:
@@ -118,15 +145,18 @@ If it stops working after a Deadlock update, the update probably reset `gameinfo
 
 ## Uninstall
 
-Open **Project Sol Installer.exe** again and press **Uninstall**. It removes the maps and restores the original game setup.
+Double-click **Uninstall.bat**. It removes the maps and restores the original game setup. It works for version 1.0 too.
 
 ## Questions
 
 **Windows says it protected my PC.**
-It does that with apps that aren't signed. Click **More info**, then **Run anyway**. If there's no Run anyway button, [install it by hand](#install).
+It does that with downloaded files that aren't signed. Click **More info**, then **Run anyway**. If there's no Run anyway button, [install it by hand](#install).
 
-**The installer says a stock map changed.**
-Valve probably updated the map after this version came out. Check back here for a new one.
+**It says Valve has changed a map.**
+Valve updated the map after this version came out. Check back here for a new one.
+
+**Deadlock crashes with an error about a "layout file".**
+That's usually an old HUD or menu mod in your `addons` folder. Project Sol has to switch that folder on, which switches on everything else in it too. Update or remove the old mods and try again. Project Sol only has maps in it, no menu files.
 
 **What does the installer change?**
 In `Deadlock\game\citadel`:
@@ -134,11 +164,12 @@ In `Deadlock\game\citadel`:
 - It adds `dl_midtown.vpk` and `dl_hideout.vpk` to `addons\maps`.
 - It edits `gameinfo.gi` so the game loads the addons folder, and saves a backup first.
 - It adds `project_sol_install.json`, a small record that uninstalling uses.
+- If another mod already had one of those maps, it moves that file to `project_sol_backup` and puts it back when you uninstall.
 
-It also makes a small `ProjectSolInstaller` folder in `%LOCALAPPDATA%` for its icon and window settings. Valve's own map files don't get changed.
+That's everything. It doesn't go online or need administrator, and Valve's own map files don't get changed.
 
 **Is it open source?**
-The installer is open source. Its code is in the [installer folder](installer), and you can build it yourself and get the exact same file that's in the download.
+The installer is. It's one script, and everything in the download except the two map files is in the [installer folder](installer), so you can read all of it. The maps are Deadlock map files, with no programs or scripts in them.
 
 The lighting code is not open source, and there are no plans to release it right now. It's still unfinished, and I'm not comfortable sharing it in this state. If that changes, it would be after the full version of the mod is released, once the winter update is over and the map goes back to normal.
 
@@ -154,6 +185,6 @@ The mod is free and it's staying free. If you want to support it, I have a [Ko-f
 
 Project Sol started from [Daylock](https://github.com/NotMurPh/daylock) by NotMurPh ([MIT license](DAYLOCK_LICENSE.txt)). The code that reads and builds the maps is based on it. The path tracer, lamps, light fitting and installer are new.
 
-I used AI to help write the installer and to diagnose issues between my light bake and Deadlock's engine. The render itself was done on my own computer with my own hardware, and I art directed it by hand.
+I used AI to diagnose issues between my light bake and Deadlock's engine. The render itself was done on my own computer and my own hardware, and I art directed it by hand.
 
 This is a fan project and isn't made or endorsed by Valve. Deadlock and its maps, art and characters belong to them.

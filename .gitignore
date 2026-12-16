@@ -1,6 +1,5 @@
-# Maps and the installer go in Releases, not in the repository
+# The maps are too big for the repository, so they are only in Releases
 *.vpk
 *.zip
-*.exe
 Thumbs.db
 desktop.ini

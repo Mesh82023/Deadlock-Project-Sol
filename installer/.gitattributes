@@ -1,2 +1,2 @@
-# keep line endings as they are, so a build from a clone matches the released exe
+# keep every file byte for byte the same as the one in the download
 * -text

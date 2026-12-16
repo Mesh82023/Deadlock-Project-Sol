@@ -1,8 +1,8 @@
 # Project Sol installer
 
-This is the source code for `Project Sol Installer.exe`, the one in the [download](../../../releases/latest).
+This folder is everything in the [download](../../../releases/latest) except the two map files, which are too big to keep here.
 
-It's written in Go and only uses the standard library. The window is a web page that the installer runs on your own PC at `127.0.0.1`, opened in Edge, Chrome or Brave. The installer doesn't download or upload anything.
+There's no program to install with, just one script you can read: [`files/project_sol.ps1`](files/project_sol.ps1). `Install.bat` and `Uninstall.bat` only start it.
 
 ## What it does
 
@@ -10,40 +10,43 @@ Installing:
 
 1. Finds Deadlock through Steam
 2. Checks that Valve's maps are the version this build was made for
-3. Edits `gameinfo.gi` so the game loads the `addons` folder, and saves a backup first
-4. Copies the maps to `addons\maps` and checks their MD5
-5. Writes `project_sol_install.json` so uninstalling knows what to remove
+3. Checks if another mod already has a file where our maps go
+4. Shows you everything it's about to change and asks before doing it
+5. Copies the maps, then checks their MD5 before putting them in place
+6. If another mod's map was there, moves it to `project_sol_backup`
+7. Edits `gameinfo.gi` so the game loads the `addons` folder, and saves a copy first
+8. Writes `project_sol_install.json` so uninstalling knows what to undo
 
-Uninstalling deletes the maps and puts `gameinfo.gi` back. If you have other mods in `addons`, it leaves the addon setting on so they keep working.
+Uninstalling deletes our maps, puts back any map it moved, and puts the original lines back in `gameinfo.gi`. If you have other mods, it leaves `gameinfo.gi` alone so they keep working. A map is only deleted if its MD5 matches one of ours.
 
-It also makes a `ProjectSolInstaller` folder in `%LOCALAPPDATA%` for its icon and window settings. You can delete that any time.
+## What it doesn't do
 
-## Where to look
+- It doesn't connect to the internet
+- It doesn't ask for administrator
+- It doesn't change Valve's map files
+- It doesn't change the registry (it reads it once to find Steam)
+- It doesn't stay running after it's done
 
-- `installer.go`: installing, uninstalling and verifying
-- `detect.go`: finding Deadlock, editing `gameinfo.gi`, and the checks
-- `main.go`: starts the window and handles the buttons
-- `win32_windows.go`: Windows stuff like the registry, the folder picker and closing the game
-- `ui`: the window itself
-- `make_syso.py`: makes `rsrc_windows_amd64.syso`, which is the icon and app info
-- `project_sol.ps1`: backup script that installs without the exe
+## See what it would do first
 
-## Build it yourself
-
-You need [Go](https://go.dev/dl/). In this folder, run this in PowerShell:
+Open PowerShell in the extracted folder and run:
 
 ```powershell
-$env:CGO_ENABLED = "0"; go build -trimpath -ldflags "-H windowsgui" -o "Project Sol Installer.exe" .
+powershell -ExecutionPolicy Bypass -File files\project_sol.ps1 -Preview
 ```
 
-With Go 1.27.4 on 64-bit Windows you should get the exact same file as the one in the 1.0 download. Its SHA-256 is:
+It shows the plan and stops there. Add `-Uninstall` to preview uninstalling.
 
-```
-DC3B09C000BBD8C867740980E6FEA05DEB7D89D1BB1748C98B75F9037B010DD0
+## Check that your download matches
+
+The files here are the exact same ones that are in the zip. To compare one, run `Get-FileHash` on your copy and on the one from here:
+
+```powershell
+Get-FileHash files\project_sol.ps1
 ```
 
-You can check yours with `Get-FileHash "Project Sol Installer.exe"`.
+The MD5 of each map is in [`build_info.json`](files/build_info.json) and [`hideout_build_info.json`](files/hideout_build_info.json). The script checks them for you.
 
 ## License
 
-[MIT](LICENSE). Two small functions in `project_sol.ps1` come from [Daylock](https://github.com/NotMurPh/daylock), which is also MIT ([its license](../DAYLOCK_LICENSE.txt)). This covers the installer's code in this folder, not the maps or anything that belongs to Valve.
+[MIT](LICENSE.txt). Two small functions in the script come from [Daylock](https://github.com/NotMurPh/daylock), which is also MIT ([its license](DAYLOCK_LICENSE.txt)). This covers the installer, not the maps or anything that belongs to Valve.
