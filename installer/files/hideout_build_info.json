@@ -1,9 +1,9 @@
 {
-  "build_name": "Winter Hideout Test",
+  "build_name": "Winter Update 1.1 Hideout",
   "lighting_mode": "overcast_snow",
   "skybox": "winter_overcast_01_dramatic.sky.json",
   "source_map_signature": "3f32196c34f052975f31709259603e79_341295515",
-  "md5": "48CE07161ED879804B890EFCBAE5DE55",
-  "size_bytes": 584991553,
-  "built": "Tue Dec 15 04:29:03 2026"
+  "md5": "667D25C79EEBFCF89B97F1AF3EDD63B8",
+  "size_bytes": 584991555,
+  "built": "Thu Dec 17 12:06:15 2026"
 }

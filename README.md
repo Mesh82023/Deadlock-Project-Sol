@@ -28,6 +28,22 @@ Performance is generally the same as the normal game. It may be slightly worse i
 
 It installs with a script you can read before you run it, and you can uninstall it whenever you want.
 
+## New in 1.1
+
+![The Lolo Noir sign reflected on the floor, before and after](images/1.1/reflections-sign.jpg)
+
+This one is mostly a technical and graphics update. Both maps have been fully re-rendered.
+
+- Reflections now have the correct direction, color and roughness
+- Neon signs, lights and foliage now show up properly in reflections
+- Cleaner dark areas, with up to 32,768 paths per point
+
+These are fixes to my own render pipeline, not Valve's. There's nothing wrong with the lighting in the base game, and this update only changes the lighting in this mod.
+
+The biggest improvements right now are in interiors, since most of the ground outside is covered in snow. This also gets the lighting ready for the full release after the winter event ends.
+
+The picture is a preview from my renderer with an extra shiny floor. See the rest in the [changelog](CHANGELOG.md#11).
+
 ## Future versions
 
 This version of Project Sol is made specifically for the winter holiday update, so it's a limited time thing. A future release will have a more conventional version of Midtown and the Hideout with a sunny, open sky, alongside an overcast version.
@@ -39,8 +55,8 @@ I've contacted the team behind Deadlock Mod Manager, and we're working towards g
 ## Features
 
 - Custom skybox with an overcast winter sky
-- The entire map redone with path tracing, up to 8,192 paths per point and 8 bounces ([here's the math](lighting-math.md))
-- Reflections redone to match the daytime
+- The entire map redone with path tracing, up to 32,768 paths per point and 8 bounces ([here's the math](lighting-math.md))
+- All 200 reflections redone to match the daytime, with the right colors and glowing signs ([before and after](CHANGELOG.md#11))
 - Indoor lamps redone, also path traced
 - Neon and bright signs toned down
 
@@ -83,7 +99,7 @@ The download is 1.1 GB. You need about 6 GB of free space while installing, and 
 This is what you'll see:
 
 ```
-Project Sol 1.01-Hotfix
+Project Sol 1.1
 Found Deadlock: C:\Program Files (x86)\Steam\steamapps\common\Deadlock
 Checking what is already in the addons folder...
 
@@ -145,7 +161,7 @@ If it stops working after a Deadlock update, the update probably reset `gameinfo
 
 ## Uninstall
 
-Double-click **Uninstall.bat**. It removes the maps and restores the original game setup. It works for version 1.0 too.
+Double-click **Uninstall.bat**. It removes the maps and restores the original game setup. It works for older versions too.
 
 ## Questions
 

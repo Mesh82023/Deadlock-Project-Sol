@@ -2,6 +2,72 @@
 
 Every release, what changed in it, and why.
 
+## 1.1
+
+This one is mostly a technical and graphics update. Both maps have been fully re-rendered with more accurate reflections and cleaner lighting in dark areas.
+
+These are fixes to my own render pipeline, not Valve's. There's nothing wrong with the lighting in the base game, and this update only changes the lighting in this mod.
+
+The biggest improvements right now are in interiors, since most of the ground outside is covered in snow. This also gets the lighting ready for the full release after the winter event ends.
+
+1.01 is on the left and 1.1 is on the right. These are previews from my renderer with extra shiny floors to show the reflections. Click one to see it in 4K.
+
+### Reflection direction
+
+![A bus and a taxi. In 1.01 the floor shows the other side of the street, in 1.1 it shows the building in front of you](images/1.1/reflections-direction.jpg)
+
+![A yellow screen and red windows. The floor shows a different wall in 1.01 and the right one in 1.1](images/1.1/reflections-shop.jpg)
+
+- All reflection cubemaps now use the same rotation as Valve's
+- Corrected 79 of 176 in Midtown and 1 of 24 in the Hideout
+
+### Reflection color
+
+![A red storefront. Its reflection is white in 1.01 and red in 1.1](images/1.1/reflections-chinatown.jpg)
+
+- Reflections now include material tints, paint masks and vertex colors
+- Added posters, graffiti and more windows
+- Color error compared to Valve's reflections is about 30% lower in Midtown
+
+### Glowing signs and lights
+
+![The Lolo Noir sign, missing from the floor in 1.01 and reflected in blue in 1.1](images/1.1/reflections-sign.jpg)
+
+- Neon, bulbs, lanterns and lit windows now glow in reflections
+- Their brightness matches the toned down signs in the mod
+
+### Foliage and cutouts
+
+![The Christmas tree reflected as flat cards in 1.01 and as a real tree with lights in 1.1](images/1.1/reflections-tree.jpg)
+
+- Reflections now support alpha cutouts, so leaves, fences and cloth have their real shape
+
+### Roughness
+
+- Reflection blur now matches Valve's at each roughness level, with more detail on surfaces like polished wood
+
+### Dark areas
+
+![A dark room with a couch. The walls are blotchy in 1.01 and smooth in 1.1](images/1.1/dark-room.jpg)
+
+- Up to 32,768 paths per point, up from 8,192
+- Adaptive sampling now gives dark areas in Midtown about 15,800 paths per point on average, up from 3,200
+- The darkest spots get about 10x more than before
+- The full numbers are on the [lighting math page](lighting-math.md#culling-and-speed)
+- About half the noise in the dark rooms I tested
+
+This picture is brightened to show the difference.
+
+### Sky lighting
+
+- Midtown's lighting now comes from the same sky you see in the mod. 1.01 was lit with Deadlock's stock overcast sky
+- Overall brightness and exposure are the same as 1.01, but some surfaces are a little brighter or darker depending on which part of the sky they face
+- The Hideout was already lit by its own sky, so its brightness hasn't changed
+
+### Installer
+
+- Recognizes the 1.0 and 1.01 maps, so you can run `Install.bat` right over your old version
+
 ## 1.01-Hotfix
 
 This one is only about the installer. **The maps are the exact same files as 1.0**, so the game will look and run the same. If 1.0 works for you, you don't need to reinstall.

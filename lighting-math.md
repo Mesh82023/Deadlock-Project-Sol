@@ -10,12 +10,13 @@ Numbers for the Midtown build that's in the download:
 |---|---|
 | Triangles in the scene | 31.7 million |
 | Points | 160.4 million |
-| Paths per point | 512 to 8,192, 3,695 on average |
-| Total paths | about 593 billion |
+| Paths per point | 512 to 32,768, about 11,200 on average |
+| Total paths | About 1.8 trillion |
 | Max bounces | 8 |
 | Lights | 7,588 (2,112 lamps, 5,476 glowing surfaces) |
 | Light probes | 7.7 million |
-| Trace time | a bit over an hour on a 4090 |
+| Trace time | 3.5 hours on a 4090 |
+| Reflections | 176, plus 24 in the Hideout |
 
 ## Framework
 
@@ -142,10 +143,24 @@ Shadow rays get thinned out the same way once a path is under 10%.
 Not every point needs the same number of paths either. Open streets clean up fast, dark hallways don't. Each point gets 256 test paths to measure the average $`\mu`$ and variance $`\sigma^2`$, and from that you can work out how many paths it takes to get to about 3.5% error:
 
 ```math
-N_{needed} = \frac{\sigma^2}{\left(0.035 \cdot \max(\mu,\, 0.04)\right)^2}
+N_{needed} = \frac{\sigma^2}{\left(0.035 \cdot \max(\mu,\, 0.004)\right)^2}
 ```
 
-That gets rounded up to 512, 1,024, 2,048, 4,096 or 8,192. The test paths aren't used in the final result because that would bias it. This saved 55% of the work on the final build, and about a third of the points went all the way to 8,192.
+That gets rounded up to the next step, from 512 and 1,024 all the way to 32,768. The test paths aren't used in the final result because that would bias it. This saved 66% of the work on the final build, and 22% of the points went all the way to 32,768.
+
+The 0.004 is there so it doesn't waste time on spots that are basically black. Until 1.1 it was 0.04, which was too high. Dark rooms passed the test way too early and came out blotchy. Anything darker than 0.04 also gets at least 2,048 paths now, because 256 test paths can miss a light that only reaches a spot once in a while.
+
+Here's how many paths each point gets on average compared to 1.01. I measured it on 3 million random points in Midtown, and dark means a brightness under 0.04:
+
+| | 1.01 | 1.1 | |
+|---|---:|---:|---:|
+| Whole map | 3,800 | 11,200 | 3x |
+| Dark areas | 3,200 | 15,800 | 5x |
+| Darkest areas (under 0.01) | 1,400 | 13,600 | 10x |
+
+In 1.01, dark areas got fewer paths than the rest of the map. Now they get the most. They're about 40% of the points and get 56% of the paths.
+
+On a test with 1.1 million points from all over Midtown, 27% of the dark spots were more than 10% off with the old settings. With the new ones it's 6%.
 
 Last thing is that when a path ends, a new one starts in its place right away so the GPU isn't waiting on the longest paths.
 
@@ -199,6 +214,32 @@ This is from an earlier test on a stone ledge that was really hard to get right.
 | With smoothing and better compression | 1.2% |
 
 Heroes can't use a lightmap since they move around, so the game lights them with probes. All 7.7 million were traced in 6 directions with up to 2,048 paths each, using the same sky and lamps.
+
+## Reflections
+
+The game doesn't trace reflections while you play either. It uses small 360 degree pictures of the map, 176 in Midtown and 24 in the Hideout, and every shiny surface looks one up. I kept one of Valve's, the one for the Doorman's hotel, since that isn't part of the city.
+
+Each picture has 6 sides of 256x256 pixels with 1,024 rays per pixel. A ray that hits a surface takes the light $`E`$ from the finished lightmap, multiplies it by the surface's color $`\rho`$ and adds its glow $`G`$:
+
+```math
+L = \rho\, E + G
+```
+
+$`G`$ is the glow of signs, bulbs and windows at the brightness they have in this mod.
+
+The color was the hard part. Most of Midtown is built from the same plain textures, and each object paints them its own color. $`t`$ is the texture, $`m`$ is a mask for which parts get painted, and $`c`$ is the paint:
+
+```math
+\rho = t \cdot \left(1 + m\,(c_{object}\, c_{material}\, c_{vertex} - 1)\right)
+```
+
+I worked that out by comparing about 5 million points against Valve's own reflections. Lit with Valve's night lighting to keep it fair, the match with theirs went from 0.71 to 0.85 in Midtown, and from 0.50 to 0.72 in the Hideout, where 1 would be identical.
+
+Rougher surfaces use blurrier copies of the same picture. There are 7 sizes, and the roughness of copy $`i`$ matches Valve's:
+
+```math
+r_i = \min\!\left(\left(\frac{i}{5}\right)^2,\; 1\right)
+```
 
 ## Balancing inside and outside
 

@@ -1,5 +1,5 @@
-Project Sol 1.01-Hotfix
-=======================
+Project Sol 1.1
+===============
 
 Daytime Midtown and Hideout for Deadlock.
 
@@ -10,7 +10,7 @@ INSTALL
   It shows you everything it's about to change and waits for you to type y.
 
 UNINSTALL
-  Double-click Uninstall.bat. It also removes version 1.0.
+  Double-click Uninstall.bat. It also removes 1.0 and 1.01-Hotfix.
 
 WHAT'S IN THIS FOLDER
   Install.bat, Uninstall.bat      start the script below, nothing else
