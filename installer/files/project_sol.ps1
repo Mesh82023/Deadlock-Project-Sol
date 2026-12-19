@@ -1,4 +1,4 @@
-# Project Sol 1.1 - installer and uninstaller for Deadlock
+# Project Sol 1.2 - installer and uninstaller for Deadlock
 #
 # This one script is the whole installer. Install.bat and Uninstall.bat only start it.
 # It never connects to the internet and it doesn't need to run as administrator.
@@ -41,10 +41,10 @@ if ($ExecutionContext.SessionState.LanguageMode -ne 'FullLanguage') {
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
-$Version = '1.1'
+$Version = '1.2'
 
-# The maps from 1.0 and 1.01-Hotfix, so updating never mistakes them for another mod's map.
-$OlderMaps = '5554476A9AA86BC918E95131E9B3B043', '48CE07161ED879804B890EFCBAE5DE55'
+# The maps from 1.0, 1.01-Hotfix, and 1.1, so updating never mistakes them for another mod's map.
+$OlderMaps = '5554476A9AA86BC918E95131E9B3B043', '48CE07161ED879804B890EFCBAE5DE55', 'C95FB9A074C03F2DC4C3B3B78442AFE7', '667D25C79EEBFCF89B97F1AF3EDD63B8'
 $Here = Split-Path -Parent $MyInvocation.MyCommand.Path
 
 # The two maps in the download. "File" and "Info" are next to this script.

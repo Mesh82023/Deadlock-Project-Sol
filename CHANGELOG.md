@@ -2,6 +2,59 @@
 
 Every release, what changed in it, and why.
 
+## 1.2
+
+This one upgrades how light moves through the maps and bounces off surfaces. Both maps have been fully re-rendered with real painted colors in bounced light, real glass panes, ceiling-wall seam glow mitigation, shiny bounces, backlit banners and foliage, softer area and tube lamp falloff, improved reflection shading, bounced haze, and matching lighting on heroes and props.
+
+These are fixes and upgrades to my own render pipeline, not Valve's. There's nothing wrong with the lighting in the base game, and this update only changes the lighting in this mod.
+
+The pictures below are previews from my test renderer with the same exposure on both sides, so brightness changes are real. Click one to see it in full resolution.
+
+### Real surface colors
+
+![Sunny brick street comparing 1.1 base-texture bounce on the left with 1.2 real painted colors on the right](images/1.2/colors-sunny-street.jpg)
+
+- Bounced light now uses the real painted color of each object, including vertex colors and paint masks (about 37% of Midtown)
+- Before, the renderer only saw plain base textures, so indirect fill looked flatter and too bright
+- Walls, brick, and shaded alleys now pick up richer color and depth from what's actually around them
+
+### Ceiling-wall seam glow mitigation
+
+![Hideout ceiling-wall corner showing bright white gutter bloom on the left and mitigated seam on the right](images/1.2/ceiling-seam-glow.jpg)
+
+- Empty lightmap chart gutter texels could previously explode into bright white blooms along ceiling-wall seams in both Hideout and Midtown
+- Anchoring and capping gutter texels heavily mitigates the white seam glow; because there is a physical geometry gap in Valve's map mesh in some corners, this is mitigated as cleanly as possible without distorting surrounding room lighting
+
+### Under the hood (additional 1.2 upgrades)
+
+- **Windows and light leaks:** Glass panes are back in the lighting scene — painted fake-interior windows are now solid so outdoor skylight stops leaking into closed rooms, and see-through glass tints incoming light and reflects at shallow angles
+- **Area and tube light falloff:** Wide area and tube lights now fall off across their actual glowing surface instead of acting like a single pinpoint bulb, giving softer indoor pools on ceilings, walls, and columns
+- **Shiny surfaces and rough metals:** Bounced light now includes real glossy and metallic reflections with per-pixel roughness and metalness (so bare brass trim stops blurring into painted wood next to it), natural grazing Fresnel highlights, and recovered rough-metal bounce energy
+- **Reflection shading follow-up:** Sky pixels in reflections are no longer brightened twice, see-through window glass is now included inside reflections, reflected props match real indoor lighting probes instead of dark unlit silhouettes, and bare metals reflect as real metal
+- **Backlit banners, awnings & foliage:** Light now passes through 40 thin cloth and foliage materials from both sides so curtains, awnings, and trees softly glow when backlit
+- **Signs, lit windows & hero lighting:** Glowing signs bounce at daytime brightness, 5,665 lit fake-interior windows cast warm ledge spill, and light probes now use the same shiny, glass, and thin-fabric rules so heroes, creeps, and movable props match the rooms they walk through
+- **Bounced haze lighting:** In the winter overcast maps, volumetric haze now gathers bounced sky light from all directions off nearby walls and streets instead of straight-up sky visibility alone
+
+### Direct Sun renderer (for the post-winter release)
+
+> **Note:** The current winter 1.2 maps still use the overcast snow sky. Everything in this section upgrades the **direct sun renderer** for the full non-winter version of the map coming out **after the winter update ends**.
+
+![Sunlit glass dome over the red theater curtains in 1.1 on the left and the updated 1.2 direct sun renderer on the right](images/1.2/sun-glass-theater.jpg)
+
+- Direct sunlight passing through tinted or stained glass now carries the glass color instead of a colorless shadow
+- Sunlight bouncing off shiny metal and stone throws glossy sun reflections onto nearby walls and arches
+- Bright first-bounce sunlight off sunlit colored and glossy surfaces is no longer cut off early, keeping full real bounced energy and color in shadowed pockets
+
+![Sunny street comparing sky-only haze on the left with direct sun and bounced sunlight in the haze on the right](images/1.2/sun-haze.jpg)
+
+*The sun + sky haze on the right is **exaggerated for visual effect** so you can clearly see what sunlight bouncing into the air adds. In-game sunny haze is tuned much subtler.*
+
+- In the post-winter sunny mode, volumetric haze can now gather direct and bounced sunlight in addition to sky light, giving sunlit avenues warm depth while shaded alleys stay cooler and deeper
+
+### Installer
+
+- Still uses `Install.bat` / `Uninstall.bat` (`files\project_sol.ps1`), backs up other mods safely, and updates cleanly over 1.0, 1.01, and 1.1
+
 ## 1.1
 
 This one is mostly a technical and graphics update. Both maps have been fully re-rendered with more accurate reflections and cleaner lighting in dark areas.

@@ -28,21 +28,21 @@ Performance is generally the same as the normal game. It may be slightly worse i
 
 It installs with a script you can read before you run it, and you can uninstall it whenever you want.
 
-## New in 1.1
+## New in 1.2
 
-![The Lolo Noir sign reflected on the floor, before and after](images/1.1/reflections-sign.jpg)
+![Sunny brick street comparing 1.1 base-texture bounce on the left with 1.2 real painted colors on the right](images/1.2/colors-sunny-street.jpg)
 
-This one is mostly a technical and graphics update. Both maps have been fully re-rendered.
+This one upgrades how light moves through the maps and bounces off surfaces. Both maps have been fully re-rendered.
 
-- Reflections now have the correct direction, color and roughness
-- Neon signs, lights and foliage now show up properly in reflections
-- Cleaner dark areas, with up to 32,768 paths per point
+- Bounced light now uses real painted vertex colors and paint masks instead of plain base textures
+- Mitigated white ceiling-wall seam blooms in Hideout and Midtown
+- Glass panes restored to seal skylight leaks through painted fake-interior windows
+- Shiny/metallic bounces, per-pixel roughness and metalness, softer area/tube light falloff, improved reflection shading, backlit banners and foliage, bounced volumetric haze, and matching hero/prop lighting
+- Direct sun renderer upgrades (tinted glass, glossy sun bounce, sunlit haze) ready for the post-winter release
 
-These are fixes to my own render pipeline, not Valve's. There's nothing wrong with the lighting in the base game, and this update only changes the lighting in this mod.
+These are fixes and upgrades to my own render pipeline, not Valve's. There's nothing wrong with the lighting in the base game, and this update only changes the lighting in this mod.
 
-The biggest improvements right now are in interiors, since most of the ground outside is covered in snow. This also gets the lighting ready for the full release after the winter event ends.
-
-The picture is a preview from my renderer with an extra shiny floor. See the rest in the [changelog](CHANGELOG.md#11).
+The picture is a preview from my test renderer at the same exposure on both sides. See the rest in the [changelog](CHANGELOG.md#12).
 
 ## Future versions
 
@@ -89,17 +89,17 @@ If you find a spot where it's hard to see someone, [open an issue](../../issues)
 
 ## Install
 
-1. Download **Project.Sol.zip** from the [latest release](../../releases/latest).
+1. Download **Project.Sol.1.2.zip** from the [latest release](../../releases/latest).
 2. Right-click it and choose **Extract All**. Don't run it from inside the zip.
 3. Close Deadlock.
 4. Double-click **Install.bat**. It shows you what it's going to do, then you type `y` and press Enter.
 
-The download is 1.1 GB. You need about 6 GB of free space while installing, and the installed maps use about 2 GB.
+The download is 1.0 GB. You need about 6 GB of free space while installing, and the installed maps use about 2 GB.
 
 This is what you'll see:
 
 ```
-Project Sol 1.1
+Project Sol 1.2
 Found Deadlock: C:\Program Files (x86)\Steam\steamapps\common\Deadlock
 Checking what is already in the addons folder...
 
