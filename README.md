@@ -6,9 +6,11 @@
 
 ## ⚠️ Project Sol is broken right now
 
-Valve updated Midtown on December 22, and version 1.2 doesn't work with the new map. You may see very dark shadows, or characters and objects that turn black or a weird color.
+Valve updated Midtown on December 22, and version 1.2 doesn't work with the new map.
 
-The map needs to be re-rendered. The only reason I haven't done it yet is that I've been traveling for the holidays and haven't had a chance to run a multiple-hour render. I'm running it tonight, December 23, at 11:59 p.m. EST, and the fixed version should be up by **noon EST on Thursday, December 24**.
+I ran into some technical difficulties with the new render, so the fixed version isn't coming out today. The Broker is set to leave tomorrow, December 25, and the map would have needed another render after that anyway. So I'm waiting until the map is reset, and then I'll render the new version. I apologize, but it is what it is.
+
+**Going forward:** whenever Valve updates the map, I have to re-render it before the mod works properly again, so expect a wait after map updates.
 
 **Until then:** please don't install 1.2. If you already have it, close Deadlock and run `Uninstall.bat` to go back to the normal game.
 
