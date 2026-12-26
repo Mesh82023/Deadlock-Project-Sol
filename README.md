@@ -4,15 +4,7 @@
 
 <h1 align="center">Project Sol</h1>
 
-## ⚠️ Project Sol is broken right now
-
-Valve updated Midtown on December 22, and version 1.2 doesn't work with the new map.
-
-I ran into some technical difficulties with the new render, so the fixed version isn't coming out today. The Broker is set to leave tomorrow, December 25, and the map would have needed another render after that anyway. So I'm waiting until the map is reset, and then I'll render the new version. I apologize, but it is what it is.
-
-**Going forward:** whenever Valve updates the map, I have to re-render it before the mod works properly again, so expect a wait after map updates.
-
-**Until then:** please don't install 1.2. If you already have it, close Deadlock and run `Uninstall.bat` to go back to the normal game.
+> **Disclaimer:** The maps may sometimes be broken, even if I haven't posted about it here, because of map changes made by Valve. I'll try to keep pace with them, but after Valve pushes an update, you may have to wait some time for me to update the mod.
 
 <p align="center">
   A free mod that brings daytime to Midtown and the Hideout with path-traced lighting.
@@ -38,21 +30,21 @@ Performance is generally the same as the normal game. It may be slightly worse i
 
 It installs with a script you can read before you run it, and you can uninstall it whenever you want.
 
-## New in 1.2
+## New in 1.3
 
-![Sunny brick street comparing 1.1 base-texture bounce on the left with 1.2 real painted colors on the right](images/1.2/colors-sunny-street.jpg)
+![Purple Hideout curtains behind the Christmas tree, dull in 1.2 on the left and glowing in 1.3 on the right](images/1.3/curtains.jpg)
 
-This one upgrades how light moves through the maps and bounces off surfaces. Both maps have been fully re-rendered.
+This one works with Valve's latest maps again and fixes lighting mistakes I found in my renderer after 1.2. Both maps have been fully re-rendered.
 
-- Bounced light now uses real painted vertex colors and paint masks instead of plain base textures
-- Mitigated white ceiling-wall seam blooms in Hideout and Midtown
-- Glass panes restored to seal skylight leaks through painted fake-interior windows
-- Shiny/metallic bounces, per-pixel roughness and metalness, softer area/tube light falloff, improved reflection shading, backlit banners and foliage, bounced volumetric haze, and matching hero/prop lighting
-- Direct sun renderer upgrades (tinted glass, glossy sun bounce, sunlit haze) ready for the post-winter release
+- Daylight now bounces off the snow in Midtown, so dark ceilings and the undersides of bridges are brighter
+- The white lines in the corners of the Hideout's ceilings are gone
+- The light on heroes and props is a lot more accurate, especially in the Hideout
+- Light passing through curtains is more robust now and picks up the color of the cloth
+- 60% more light points in Midtown, real daylight through the Stock Exchange windows and the Hideout skylight, and more
 
-These are fixes and upgrades to my own render pipeline, not Valve's. There's nothing wrong with the lighting in the base game, and this update only changes the lighting in this mod.
+These are fixes to my own render pipeline, not Valve's. There's nothing wrong with the lighting in the base game, and this update only changes the lighting in this mod.
 
-The picture is a preview from my test renderer at the same exposure on both sides. See the rest in the [changelog](CHANGELOG.md#12).
+The picture is a preview from my test renderer at the same exposure on both sides. See the rest in the [changelog](CHANGELOG.md#13).
 
 ## Future versions
 
@@ -65,7 +57,7 @@ I've contacted the team behind Deadlock Mod Manager, and we're working towards g
 ## Features
 
 - Custom skybox with an overcast winter sky
-- The entire map redone with path tracing, up to 32,768 paths per point and 8 bounces ([here's the math](lighting-math.md))
+- The entire map redone with path tracing, up to 16,384 paths per point and 8 bounces ([here's the math](lighting-math.md))
 - All 200 reflections redone to match the daytime, with the right colors and glowing signs ([before and after](CHANGELOG.md#11))
 - Indoor lamps redone, also path traced
 - Neon and bright signs toned down
@@ -99,7 +91,7 @@ If you find a spot where it's hard to see someone, [open an issue](../../issues)
 
 ## Install
 
-1. Download **Project.Sol.1.2.zip** from the [latest release](../../releases/latest).
+1. Download **Project.Sol.1.3.zip** from the [latest release](../../releases/latest).
 2. Right-click it and choose **Extract All**. Don't run it from inside the zip.
 3. Close Deadlock.
 4. Double-click **Install.bat**. It shows you what it's going to do, then you type `y` and press Enter.
@@ -109,7 +101,7 @@ The download is 1.0 GB. You need about 6 GB of free space while installing, and 
 This is what you'll see:
 
 ```
-Project Sol 1.2
+Project Sol 1.3
 Found Deadlock: C:\Program Files (x86)\Steam\steamapps\common\Deadlock
 Checking what is already in the addons folder...
 

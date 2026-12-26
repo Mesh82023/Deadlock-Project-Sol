@@ -2,6 +2,8 @@
 
 This is how the lighting in Project Sol gets calculated. You don't need to know any of it to play, it's just here for people who are curious. The main page is [here](README.md).
 
+*The numbers on this page are from 1.1. In 1.3, Midtown has 258 million points and up to 16,384 paths per point.*
+
 Basically, there are about 160 million points spread over the surfaces of Midtown. For each one, a path tracer follows a bunch of random light paths around the city and averages them. A solver then converts that into the lightmap format Deadlock already uses, so there's no ray tracing happening while you play.
 
 Numbers for the Midtown build that's in the download:

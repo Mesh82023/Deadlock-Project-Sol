@@ -2,6 +2,69 @@
 
 Every release, what changed in it, and why.
 
+## 1.3
+
+This one gets Project Sol working again and fixes lighting mistakes I found in my renderer after 1.2. Both maps have been fully re-rendered on Valve's latest versions (Midtown from December 22, the Hideout from December 25), so the new Broker stalls, opened gifts and furniture are all there.
+
+These are fixes to my own render pipeline, not Valve's. There's nothing wrong with the lighting in the base game, and this update only changes the lighting in this mod.
+
+The pictures below are previews from my test renderer with the same exposure on both sides. Click one to see it in full resolution.
+
+### Snow bounce
+
+![Garage ceiling in Midtown comparing 1.2 without snow in the bounced light on the left with 1.3 snow bounce on the right](images/1.3/snow-bounce.jpg)
+
+- Daylight now bounces off the snow on Midtown's streets
+- Before, the renderer only saw the bare ground under it, so anything lit from below came out too dark
+- Reflections now show the snow too
+- In my tests, dark ceilings are about 1.6x brighter and the undersides of bridges and overhangs about 1.3x. This garage is one of the strongest spots
+
+### Hideout corners
+
+![Hideout ceiling corner showing bright white lines with no fix on the left and a clean corner in 1.3 on the right](images/1.3/hideout-corner.jpg)
+
+- The white lines came from daylight hitting the hidden tops of the walls, above the ceiling. That space is now closed off, so the light never gets there
+- This replaces the 1.2 mitigation, which also darkened some surfaces that were fine
+
+### Hero lighting
+
+![Light on heroes across a Hideout room, noisy in 1.2 on the left and smooth in 1.3 on the right](images/1.3/hero-light.jpg)
+
+*A Hideout room from above. Each square is the light a hero gets when standing there.*
+
+- Fixed a bug from 1.2 that stopped most of the light on heroes and props after only 48 paths
+- In test spots, the typical error went from 11% to 1% in Midtown and from 27% to 4% in the Hideout
+- Heroes in Midtown are also up to 10% brighter, because they now get the same daylight boost as the ground under them
+
+### Curtains
+
+![Purple Hideout curtains behind the Christmas tree, dull in 1.2 on the left and glowing in 1.3 on the right](images/1.3/curtains.jpg)
+
+- 1.2 had a work in progress version of light passing through curtains. This is a more robust version of that
+- The light now picks up the cloth's color on the way through
+- Curtains are built from two layers, and 1.2 blocked light at both of them. They now count as one, so the ones in the Hideout are about 1.7x to 2.3x brighter
+- Midtown's curtains, awnings and banners got the same upgrade and are about 1.7x brighter on average
+- The moving curtain in the Hideout doesn't have this yet because it's a dynamic prop. I'll be looking into that next
+
+### Under the hood (additional 1.3 upgrades)
+
+- **More light points:** Midtown has 258 million, up from 160 million, and the Hideout has 155 million, up from 115 million. Lamp light is also averaged 16 times per point, which clears up most of the faint smudges on Hideout walls and about a third of them in Midtown
+- **Every lamp counts:** Spots with more than 512 lamps nearby used to pick a few at random. Now all of them are added up
+- **Globes, tubes and neon:** They now shine in every direction. Before, each one only lit whatever was on one side of it
+- **Real windows:** 1.2 closed the tall Stock Exchange windows and the Hideout's stained glass skylight along with the painted ones. Daylight comes through those two again, and a few windows it missed near the edge of Midtown are now closed
+- **Marble and gold:** Museum marble was about twice as bright as it should be in reflections, and light bouncing off gold and polished floors was too blurry
+- **Lamps and sky:** 6 more Midtown lamps are turned down for daytime, and the Hideout now uses the same sky as Midtown
+- **Render time:** Midtown took 4 hours 30 minutes, down from 5 hours 15 minutes, even with 60% more light points
+
+### Faster map updates (early testing)
+
+> **Note:** This isn't part of 1.3. It will be used in the next small update if it proves viable.
+
+![Midtown from above with the few spots that need new light after Valve's December 22 update in yellow](images/1.3/map-update.jpg)
+
+- When Valve changes a map, the new system finds the spots where the light changed and only renders those again. For the December 22 update that's about 1% of Midtown
+- In theory, updates to the mod after Valve map changes should be faster, but no promises yet
+
 ## 1.2
 
 This one upgrades how light moves through the maps and bounces off surfaces. Both maps have been fully re-rendered with real painted colors in bounced light, real glass panes, ceiling-wall seam glow mitigation, shiny bounces, backlit banners and foliage, softer area and tube lamp falloff, improved reflection shading, bounced haze, and matching lighting on heroes and props.
