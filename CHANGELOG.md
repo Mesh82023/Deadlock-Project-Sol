@@ -56,6 +56,12 @@ The pictures below are previews from my test renderer with the same exposure on 
 - **Lamps and sky:** 6 more Midtown lamps are turned down for daytime, and the Hideout now uses the same sky as Midtown
 - **Render time:** Midtown took 4 hours 30 minutes, down from 5 hours 15 minutes, even with 60% more light points
 
+### Christmas gifts (very early work in progress)
+
+- **The problem:** The mod is a copy of the map from the day I made it. When Valve adds something after that, like an opened gift, it's invisible with the mod on
+- **How I'm trying to fix it:** I'm working on a system that copies the new objects from Valve's map into mine, so they show up without a full render
+- This is the first time Valve has ever dropped anything like this, so it's a very early work in progress feature. There will be additional testing
+
 ### Faster map updates (early testing)
 
 > **Note:** This isn't part of 1.3. It will be used in the next small update if it proves viable.
