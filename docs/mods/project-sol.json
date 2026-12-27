@@ -1,0 +1,74 @@
+{
+  "id": "project-sol",
+  "title": "Project Sol",
+  "availability": "available",
+  "isNsfw": false,
+  "description": "A free mod that brings daytime to Midtown and the Hideout with path-traced lighting. It's the same map and the same geometry, only the lighting has been reworked.\n\n- Made for playing, not just for videos\n- Performance is generally the same as the normal game. It may be slightly worse if your GPU is low on VRAM\n- If you installed Project Sol with Install.bat before, run Uninstall.bat first\n\n**Disclaimer:** The maps may sometimes be broken because of map changes made by Valve. If a Deadlock update changes a map, turn the mod off until there's a new version.\n\n[Changelog](https://github.com/Mesh82023/Deadlock-Project-Sol/blob/main/CHANGELOG.md) · [Report a problem](https://github.com/Mesh82023/Deadlock-Project-Sol/issues)",
+  "descriptionFormat": "markdown",
+  "author": "Mesh82023",
+  "homepageUrl": "https://github.com/Mesh82023/Deadlock-Project-Sol",
+  "tags": [
+    "daytime",
+    "lighting",
+    "map",
+    "midtown",
+    "hideout"
+  ],
+  "images": [
+    "https://raw.githubusercontent.com/Mesh82023/Deadlock-Project-Sol/main/images/skyline.jpg",
+    "https://raw.githubusercontent.com/Mesh82023/Deadlock-Project-Sol/main/images/christmas-tree.jpg",
+    "https://raw.githubusercontent.com/Mesh82023/Deadlock-Project-Sol/main/images/clock-tower.jpg",
+    "https://raw.githubusercontent.com/Mesh82023/Deadlock-Project-Sol/main/images/crossing.jpg"
+  ],
+  "updatedAt": "2026-12-26T22:43:56Z",
+  "release": {
+    "id": "v1.3",
+    "contentRevision": "1.3-a409c4cb",
+    "version": "1.3",
+    "publishedAt": "2026-12-26T22:43:56Z",
+    "changelog": "Works with Valve's latest maps again and fixes lighting mistakes. Everything that changed: https://github.com/Mesh82023/Deadlock-Project-Sol/blob/main/CHANGELOG.md#13",
+    "artifacts": [
+      {
+        "id": "project-sol-zip",
+        "filename": "Project.Sol.1.3.Mod.Manager.zip",
+        "format": "zip",
+        "download": {
+          "url": "https://github.com/Mesh82023/Deadlock-Project-Sol/releases/download/v1.3/Project.Sol.1.3.Mod.Manager.zip"
+        },
+        "size": 1078007123,
+        "hashes": {
+          "sha256": "a409c4cbbf6eeadd4d65475f807b1e339dbc80d3d1e08df0413602e0ababa4a7"
+        }
+      }
+    ],
+    "installation": {
+      "mode": "components",
+      "components": [
+        {
+          "id": "midtown",
+          "label": "Midtown",
+          "files": [
+            {
+              "artifactId": "project-sol-zip",
+              "path": "project_sol_midtown_dir.vpk"
+            }
+          ]
+        },
+        {
+          "id": "hideout",
+          "label": "Hideout",
+          "files": [
+            {
+              "artifactId": "project-sol-zip",
+              "path": "project_sol_hideout_dir.vpk"
+            }
+          ]
+        }
+      ],
+      "requiredComponents": [
+        "midtown",
+        "hideout"
+      ]
+    }
+  }
+}

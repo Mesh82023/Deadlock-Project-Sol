@@ -1,0 +1,28 @@
+{
+  "format": "dmm-source",
+  "protocolVersion": "1.0",
+  "sourceId": "project-sol",
+  "name": "Project Sol",
+  "gameId": "deadlock",
+  "description": "A free mod that brings daytime to Midtown and the Hideout with path-traced lighting. It's the same map and the same geometry, only the lighting has been reworked.",
+  "homepageUrl": "https://github.com/Mesh82023/Deadlock-Project-Sol",
+  "iconUrl": "./icon.png",
+  "catalog": {
+    "kind": "static",
+    "indexUrl": "./catalog.json"
+  },
+  "networkOrigins": {
+    "api": [
+      "https://mesh82023.github.io"
+    ],
+    "downloads": [
+      "https://github.com",
+      "https://release-assets.githubusercontent.com",
+      "https://objects.githubusercontent.com"
+    ],
+    "media": [
+      "https://mesh82023.github.io",
+      "https://raw.githubusercontent.com"
+    ]
+  }
+}

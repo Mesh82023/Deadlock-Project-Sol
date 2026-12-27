@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Sol for Deadlock Mod Manager</title>
+<meta name="description" content="Add Project Sol to Deadlock Mod Manager. Daytime Midtown and Hideout for Deadlock.">
+<link rel="icon" href="icon.png">
+<style>
+  :root { color-scheme: dark; --sun: #f5c542 }
+  * { box-sizing: border-box }
+  body { margin: 0; background: #0b0b0b; color: #d6d6d6; font: 1.0625rem/1.6 "Segoe UI", system-ui, sans-serif }
+  main { max-width: 44rem; margin: 0 auto; padding: 3rem 1.25rem 4rem }
+  img { display: block; width: 5rem; height: 5rem }
+  h1 { color: #fff; font-size: 2rem; line-height: 1.2; margin: 1.25rem 0 .5rem }
+  h2 { color: #fff; font-size: 1.25rem; margin: 2.75rem 0 .5rem; padding-top: 1.5rem; border-top: 1px solid #2a2a2a }
+  a { color: var(--sun) }
+  .go { display: inline-block; margin: 1rem .75rem 0 0; padding: .7rem 1.25rem; background: var(--sun); color: #111; font-weight: 600; text-decoration: none }
+  .go.second { background: #242424; color: #fff }
+  a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset: 3px }
+  .copy { display: flex; flex-wrap: wrap; margin: .75rem 0 }
+  code { flex: 1 1 18rem; min-width: 0; padding: .7rem .9rem; background: #181818; color: #fff; font: .95rem/1.5 Consolas, monospace; overflow-wrap: anywhere }
+  button { padding: .7rem 1.1rem; border: 0; background: #2e2e2e; color: #fff; font: inherit; cursor: pointer }
+  li { margin: .35rem 0 }
+  .dim { color: #9a9a9a }
+</style>
+<main>
+  <img src="icon.png" alt="">
+  <h1>Project Sol for Deadlock Mod Manager</h1>
+  <p>Daytime Midtown and Hideout for Deadlock. Add my download source once, and new versions show up in the Mod Manager.</p>
+  <a class="go" href="deadlock-mod-manager://sources/install?url=https%3A%2F%2Fmesh82023.github.io%2FDeadlock-Project-Sol%2Fdmm-source.json&amp;source=project-sol&amp;listing=project-sol">Install with Mod Manager</a>
+  <a class="go second" href="deadlock-mod-manager://sources/add?url=https%3A%2F%2Fmesh82023.github.io%2FDeadlock-Project-Sol%2Fdmm-source.json">Only add the source</a>
+  <p class="dim">The buttons need the <a href="https://github.com/deadlock-mod-manager/deadlock-mod-manager/releases/tag/nightly">nightly version</a> of Deadlock Mod Manager. It's a testing version and its makers say it can be unstable.</p>
+
+  <h2>The buttons don't do anything?</h2>
+  <p>In the Mod Manager, go to <b>Settings &gt; Mods &gt; Mod sources</b>, click <b>Add source</b> and paste this:</p>
+  <div class="copy"><code id="u">https://mesh82023.github.io/Deadlock-Project-Sol/dmm-source.json</code><button type="button" id="c">Copy</button></div>
+
+  <h2>On the normal version of the Mod Manager?</h2>
+  <ol>
+    <li>Download <a href="https://github.com/Mesh82023/Deadlock-Project-Sol/releases/download/v1.3/Project.Sol.1.3.Mod.Manager.zip">Project.Sol.1.3.Mod.Manager.zip</a> (1.0 GB). Don't extract it.</li>
+    <li>In the Mod Manager, go to <b>Mods Library &gt; Add mods &gt; Add local mod</b> and drop the zip in there.</li>
+    <li>Turn Project Sol on.</li>
+  </ol>
+
+  <h2>Before you install</h2>
+  <p>If you installed Project Sol with <b>Install.bat</b> before, run <b>Uninstall.bat</b> first. If a Deadlock update changes a map, turn the mod off until there's a new version.</p>
+  <p><a href="https://github.com/Mesh82023/Deadlock-Project-Sol">Project Sol on GitHub</a></p>
+</main>
+<script>
+  document.getElementById('c').onclick = async e => {
+    const code = document.getElementById('u')
+    try { await navigator.clipboard.writeText(code.textContent); e.target.textContent = 'Copied' }
+    catch { getSelection().selectAllChildren(code) }
+  }
+</script>
+</html>

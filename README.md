@@ -52,7 +52,26 @@ This version of Project Sol is made specifically for the winter holiday update, 
 
 ## Deadlock Mod Manager
 
-I've contacted the team behind Deadlock Mod Manager, and we're working towards getting Project Sol released on there.
+You can also get Project Sol through [Deadlock Mod Manager](https://deadlockmods.app). Use either this or Install.bat, not both. If you already installed it with Install.bat, run **Uninstall.bat** first.
+
+**With the nightly version**, you add my GitHub as a download source, and new versions show up in the Mod Manager:
+
+1. Get the [nightly version](https://github.com/deadlock-mod-manager/deadlock-mod-manager/releases/tag/nightly). It's a testing version, and its makers say it can be unstable.
+2. Open [this page](https://mesh82023.github.io/Deadlock-Project-Sol/) and click **Install with Mod Manager**.
+
+If the button doesn't do anything, go to **Settings > Mods > Mod sources** in the Mod Manager, click **Add source** and paste this:
+
+```
+https://mesh82023.github.io/Deadlock-Project-Sol/dmm-source.json
+```
+
+Then pick Project Sol as the source in the **Mods Store** and install it from there.
+
+**With the normal version**, you add the file yourself:
+
+1. Download **Project.Sol.1.3.Mod.Manager.zip** from the [latest release](../../releases/latest). Don't extract it.
+2. Go to **Mods Library > Add mods > Add local mod** and drop the zip in there.
+3. Turn Project Sol on.
 
 ## Features
 
@@ -91,7 +110,7 @@ If you find a spot where it's hard to see someone, [open an issue](../../issues)
 
 ## Install
 
-1. Download **Project.Sol.1.3.zip** from the [latest release](../../releases/latest).
+1. Download **Project.Sol.1.3.zip** from the [latest release](../../releases/latest). The one with "Mod.Manager" in its name is only for [Deadlock Mod Manager](#deadlock-mod-manager).
 2. Right-click it and choose **Extract All**. Don't run it from inside the zip.
 3. Close Deadlock.
 4. Double-click **Install.bat**. It shows you what it's going to do, then you type `y` and press Enter.

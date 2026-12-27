@@ -1,0 +1,12 @@
+{
+  "snapshotId": "project-sol-1.3",
+  "items": [
+    {
+      "id": "project-sol",
+      "title": "Project Sol",
+      "availability": "available",
+      "isNsfw": false,
+      "detailUrl": "./mods/project-sol.json"
+    }
+  ]
+}
